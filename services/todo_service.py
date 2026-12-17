@@ -1,4 +1,7 @@
+from database.storage import SQLiteStorage
 from models.task import Task
+
+DB_PATH = "data/tasks.db"
 
 
 class TodoService:
@@ -6,6 +9,12 @@ class TodoService:
         self.storage = storage
 
     def add_task(self, title, priority):
-        task = Task(title=title, priority=priority)
+        clean_title = title.strip()
+        task = Task(title=clean_title, priority=priority)
         self.storage.insert_task(task)
-        return task
+
+
+def create_task(title, priority):
+    storage = SQLiteStorage(DB_PATH)
+    service = TodoService(storage)
+    service.add_task(title, priority)
